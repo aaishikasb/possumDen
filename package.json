@@ -1,0 +1,116 @@
+{
+  "name": "possumden",
+  "displayName": "Dave the Possum",
+  "description": "An 8-bit editor pet who hisses at broken builds, eats retired TODOs, and shows how much quota your coding agent has left.",
+  "version": "0.4.3",
+  "publisher": "aaishika",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aaishikasb/possumDen.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aaishikasb/possumDen/issues"
+  },
+  "private": true,
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["editor pet", "possum", "pixel art", "status bar", "Codex", "Claude Code", "GitHub Copilot", "Gemini CLI"],
+  "extensionKind": ["ui"],
+  "icon": "media/icon.png",
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "contributes": {
+    "commands": [
+      { "command": "possum.open", "category": "Dave the Possum", "title": "Open Habitat" },
+      { "command": "possum.openPanel", "category": "Dave the Possum", "title": "Open in Editor", "icon": "$(go-to-file)" },
+      { "command": "possum.openSettingsDemo", "category": "Dave the Possum", "title": "Open Settings and Demo", "icon": "$(settings-gear)" },
+      { "command": "possum.toggleSound", "category": "Dave the Possum", "title": "Toggle Hiss Sound" },
+      { "command": "possum.tap", "category": "Dave the Possum", "title": "Tap Dave" },
+      { "command": "possum.refreshCodexUsage", "category": "Dave the Possum", "title": "Check Agent Usage" }
+    ],
+    "configuration": [
+      {
+        "id": "pet.possumDen",
+        "title": "Pet behavior",
+        "order": 1,
+        "properties": {
+          "possumDen.showWalkingPet": {
+            "type": "boolean",
+            "default": true,
+            "order": 1,
+            "markdownDescription": "Show Dave above the status bar on macOS. [Open settings and demo](command:possum.openSettingsDemo) to try his reactions."
+          },
+          "possumDen.roam": {
+            "type": "boolean",
+            "default": true,
+            "order": 2,
+            "description": "Let Dave walk along the status bar between reactions."
+          },
+          "possumDen.playHissSound": {
+            "type": "boolean",
+            "scope": "application",
+            "default": true,
+            "order": 3,
+            "description": "Play a hiss when Dave lunges."
+          }
+        }
+      },
+      {
+        "id": "usage.possumDen",
+        "title": "Agent usage",
+        "order": 2,
+        "properties": {
+          "possumDen.usageAgent": {
+            "type": "string",
+            "scope": "application",
+            "order": 1,
+            "default": "codex",
+            "enum": ["codex", "claude", "copilot", "gemini"],
+            "enumItemLabels": ["Codex", "Claude Code", "GitHub Copilot", "Gemini CLI"],
+            "enumDescriptions": [
+              "Show the lowest percentage remaining across Codex quota windows.",
+              "Read five-hour and weekly usage from Claude Code.",
+              "Read the included allowance from GitHub Copilot CLI.",
+              "Read Gemini CLI model quotas with an existing Gemini Code Assist Standard or Enterprise license."
+            ],
+            "description": "Choose whose remaining quota Dave carries above his head."
+          },
+          "possumDen.trackAgentUsage": {
+            "type": "boolean",
+            "scope": "application",
+            "order": 2,
+            "default": true,
+            "description": "Check the selected agent’s usage while VS Code has focus. Dave shows the percentage remaining above his head and plays dead at a limit."
+          },
+          "possumDen.watchCodexUsage": {
+            "type": "boolean",
+            "scope": "application",
+            "default": true,
+            "deprecationMessage": "Use possumDen.trackAgentUsage. Dave migrates your existing choice."
+          }
+        }
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "possum", "title": "Dave the Possum", "icon": "media/icon.svg" }
+      ]
+    },
+    "views": {
+      "possum": [
+        { "type": "webview", "id": "possum.habitat", "name": "Habitat" }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        { "command": "possum.openSettingsDemo", "when": "view == possum.habitat", "group": "navigation" }
+      ]
+    }
+  }
+}

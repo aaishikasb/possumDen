@@ -1,0 +1,104 @@
+:root {
+  color-scheme: light dark;
+  --background: var(--vscode-editor-background, #202426);
+  --foreground: var(--vscode-foreground, #e0e4df);
+  --muted-foreground: var(--vscode-descriptionForeground, #b1b9b6);
+  --border: var(--vscode-widget-border, var(--vscode-panel-border, #484e4b));
+  --accent: var(--vscode-toolbar-hoverBackground, #38413f);
+  --ring: var(--vscode-focusBorder, #8ecddc);
+  --scene-background: #183c45;
+  --action: var(--vscode-button-background, #ccddcc);
+  --action-text: var(--vscode-button-foreground, #17291f);
+  --control: var(--vscode-dropdown-background, var(--background));
+  --link: var(--vscode-textLink-foreground, var(--foreground));
+  font-family: var(--vscode-font-family, system-ui, sans-serif);
+  font-size: var(--vscode-font-size, 13px);
+}
+* { box-sizing: border-box; }
+body { padding: 0; margin: 0; color: var(--foreground); background: var(--background); }
+main { max-inline-size: 84rem; margin-inline: auto; padding: clamp(12px, 3vw, 36px); container-type: inline-size; }
+.content { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 2.1rem; }
+.content > * { min-inline-size: 0; }
+@container (min-width: 52rem) {
+  /* At this width the reaction picker and action fit alongside a readable settings column. */
+  .content { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: 2.5rem; }
+}
+body.vscode-light, body.vscode-high-contrast-light { color-scheme: light; }
+body.vscode-dark, body.vscode-high-contrast { color-scheme: dark; }
+.status { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+header { margin-block-end: 1.4rem; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.4rem, 4vw, 2.15rem); font-weight: 650; letter-spacing: -.04em; }
+h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; }
+button, select, summary { font: inherit; cursor: pointer; }
+button { color: inherit; }
+:is(button, select, input, summary):focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.quiet { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid transparent; border-radius: 5px; padding: .42rem .45rem; background: transparent; color: var(--muted-foreground); }
+.quiet:hover, summary:hover { background: var(--accent); color: var(--foreground); }
+.icon { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+#scene { position: relative; isolation: isolate; overflow: hidden; width: 100%; aspect-ratio: 2.15; min-height: 13rem; max-height: 31rem; border-radius: 9px; background: var(--scene-background); }
+canvas { display: block; image-rendering: pixelated; }
+#forest { width: 100%; height: 100%; }
+#pet { position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; transform-origin: bottom center; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+#pet:focus-visible { outline-color: #fff5d1; outline-offset: 0; }
+#scene .lunge { transition: transform 180ms cubic-bezier(.18,.65,.25,1); }
+#scene .run { transition: transform 360ms cubic-bezier(.2,.65,.3,1); }
+#sprite { width: 100%; height: 100%; }
+#callouts { position: absolute; top: 0; left: 0; max-width: calc(100% - 10px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; pointer-events: none; }
+#usage { display: grid; gap: 3px; max-width: 100%; padding: 3px 6px 5px; border: 1px solid #abc1ae; background: #202831; color: #fff2d5; font: 600 .92rem/1.2 var(--vscode-font-family, system-ui, sans-serif); font-variant-numeric: tabular-nums; }
+.usage-track { display: block; height: 3px; background: #54675e; }
+#usage-fill { display: block; height: 100%; background: #c4ddad; }
+#speech { position: relative; padding: 3px 6px; background: #f6e8c6; color: #302d35; box-shadow: 0 -2px #302d35, 0 2px #302d35, -2px 0 #302d35, 2px 0 #302d35; font: bold 12px/1.2 ui-monospace, monospace; }
+#speech::after { content: ""; position: absolute; left: 6px; bottom: -5px; border: 3px solid transparent; border-top-color: #f6e8c6; }
+.status { margin: 1.1rem 0 1.35rem; align-items: flex-start; }
+.mood { flex: 1 1 17rem; min-inline-size: 0; overflow-wrap: anywhere; }
+.mood h2, .mood p { text-align: match-parent; }
+.mood p, #empty-log { color: var(--muted-foreground); line-height: 1.55; max-width: 58ch; }
+.mood p { margin-top: .3rem; }
+#demo { display: grid; gap: .45rem; }
+#demo, .settings, .settings fieldset, .setting-group, .usage-source { grid-template-columns: minmax(0, 1fr); }
+#demo > label { font-weight: 600; }
+.demo-controls { display: flex; flex-wrap: wrap; align-items: start; gap: .75rem; }
+select, .primary { min-block-size: 2.4rem; max-inline-size: 100%; border-radius: 4px; }
+select { flex: 1 1 10rem; min-inline-size: 0; padding: .35rem .5rem; border: 1px solid var(--vscode-dropdown-border, var(--border)); background: var(--control); color: var(--vscode-dropdown-foreground, var(--foreground)); }
+.primary { padding: .4rem 1rem; border: 1px solid var(--vscode-contrastBorder, transparent); background: var(--action); color: var(--action-text); font-weight: 600; overflow-wrap: anywhere; }
+.primary:hover { background: var(--vscode-button-hoverBackground, var(--action)); }
+.settings { display: grid; gap: 1.15rem; }
+.settings fieldset { display: grid; gap: 1.25rem; min-inline-size: 0; padding: 0; margin: 0; border: 0; }
+.setting-group { display: grid; gap: .85rem; }
+.usage-source { display: grid; gap: .4rem; min-inline-size: 0; }
+.usage-source label { font-weight: 600; }
+.usage-source select { inline-size: 100%; }
+.usage-source .setting-message:empty { display: none; }
+.usage-source .setting-message:not(:empty) { margin: 0; }
+.setting label { display: flex; align-items: baseline; gap: .65rem; cursor: pointer; line-height: 1.5; overflow-wrap: anywhere; }
+.setting label input { margin: 0; flex: none; align-self: start; margin-block-start: .23em; inline-size: 1rem; block-size: 1rem; accent-color: var(--vscode-focusBorder, #81ad95); }
+.setting .hint, .setting-message:not(:empty) { margin-block-start: .2rem; margin-inline-start: 1.65rem; color: var(--muted-foreground); font-size: .94rem; line-height: 1.5; overflow-wrap: anywhere; }
+.setting-message.error { color: var(--vscode-errorForeground, var(--foreground)); }
+.text-action { justify-self: start; padding: .15rem 0; border: 0; background: transparent; color: var(--link); text-align: start; text-decoration: underline; text-underline-offset: .18em; overflow-wrap: anywhere; }
+.text-action:disabled { color: var(--vscode-disabledForeground, var(--muted-foreground)); text-decoration: none; cursor: default; }
+#events { grid-column: 1; border-block-start: 1px solid var(--border); }
+summary { display: flex; justify-content: flex-start; align-items: center; gap: .65rem; padding: .85rem .2rem; font-weight: 550; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; display: block; width: .42rem; height: .42rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); margin-inline: .1rem .2rem; }
+details[open] > summary::before { transform: rotate(45deg); }
+summary:dir(rtl)::before { transform: rotate(135deg); }
+details[open] > summary:dir(rtl)::before { transform: rotate(45deg); }
+.count { margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
+#event-list { list-style: none; margin: 0; padding: 0; }
+#event-list li { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; flex-wrap: wrap; padding: .4rem .2rem; }
+#event-list li span { overflow-wrap: anywhere; }
+#event-list time { color: var(--muted-foreground); font-size: .92rem; }
+#empty-log { padding: .15rem .2rem .9rem; }
+[hidden] { display: none !important; }
+@media (max-width: 360px) {
+  main { padding: 12px; }
+  header { margin-block-end: .85rem; }
+  .status { gap: .3rem; margin: .9rem 0; }
+  .quiet { padding-inline: .2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #scene .run, #scene .lunge { transition: none; }
+}
+.vscode-reduce-motion #scene .run, .vscode-reduce-motion #scene .lunge { transition: none; }
+body.vscode-high-contrast .quiet, body.vscode-high-contrast-light .quiet { border-color: var(--foreground); }

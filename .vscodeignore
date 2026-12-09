@@ -1,0 +1,8 @@
+.vscode/**
+test/**
+native/*.swift
+native/*.sh
+AGENTS.md
+.gitignore
+**/*.vsix
+**/.DS_Store
